@@ -11,3 +11,6 @@ venv/
 .env
 .idea/
 .vscode/
+
+.obsidian/workspace.json
+.obsidian/workspace.mobile.json
