@@ -156,7 +156,8 @@ def cmd_add(args):
         sys.exit(1)
     level = parse_level(args[0])
     iteration = parse_iteration(args[1])
-    status = parse_status(args[2])
+    # статус может состоять из нескольких слов («не успешно») — склеиваем хвост
+    status = parse_status(" ".join(args[2:]))
     records = load_records()
     now = datetime.now()
 
@@ -210,6 +211,14 @@ def cmd_list(args):
             parts.append(f"время изучения: {format_duration(r['duration'])} (зачёт)")
         parts.append(f"статус: {r['status']}")
         print(" · ".join(parts))
+
+    # суммарное время: только зачтённые уровни (последняя запись каждого уровня)
+    total_minutes = sum(
+        r["duration"]
+        for r in latest.values()
+        if r["status"] == STATUS_DONE and r["duration"] is not None
+    )
+    print(f"Всего изучено: {format_duration(total_minutes)}.")
 
 
 COMMANDS = {
